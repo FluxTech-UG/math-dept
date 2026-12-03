@@ -1090,9 +1090,8 @@ _MD_0002 claims that every integer strictly exceeds its own square._
 _The cached audit names what it was built against, and goes stale when that moves._
 - const FIXTURES  ·L17
 - stage(tmp_path: Path) -> Path  ·L20
-- test_tauceti_rev_is_read_from_the_manifest(tmp_path)  ·L26
-- @pytest.mark.parametrize test_a_version_file_alone_changes_the_digest(tmp_path, name, text)  ·L37
-- @pytest.mark.parametrize test_an_old_record_is_refused(tmp_path, change)  ·L45
+- @pytest.mark.parametrize test_a_version_file_alone_changes_the_digest(tmp_path, name, text)  ·L30
+- @pytest.mark.parametrize test_an_old_record_is_refused(tmp_path, change)  ·L38
 
 ### tests/test_axiom_audit.py
 _Guard: every audited declaration rests on the standard axioms._

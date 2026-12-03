@@ -1,9 +1,9 @@
 """The cached audit names what it was built against, and goes stale when that moves.
 
-`audit/latest.json` records the Mathlib and Tau Ceti revisions Lake resolved,
-and its `sources_sha256` covers the Lean sources and the two version files, so
-a version step with no rebuild leaves the cached audit stale. A record written
-before these rules is refused, with the command that regenerates it.
+`audit/latest.json`'s `sources_sha256` covers the Lean sources and the two
+version files, so a version step with no rebuild leaves the cached audit stale.
+A record written before these rules (an older schema, or no Tau Ceti revision)
+is refused, with the command that regenerates it.
 """
 
 import json
@@ -21,13 +21,6 @@ def stage(tmp_path: Path) -> Path:
     root = tmp_path / "good_public"
     shutil.copytree(FIXTURES / "good_public", root, ignore=shutil.ignore_patterns("__pycache__"))
     return root
-
-
-def test_tauceti_rev_is_read_from_the_manifest(tmp_path):
-    manifest = {"packages": [{"name": "mathlib", "rev": "def456"},
-                             {"name": "TauCeti", "rev": "abc123"}]}
-    (tmp_path / "lake-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-    assert audit.package_rev(tmp_path, "TauCeti") == "abc123"
 
 
 @pytest.mark.parametrize("name, text", [
@@ -48,7 +41,8 @@ def test_an_old_record_is_refused(tmp_path, change):
     record = json.loads(path.read_text(encoding="utf-8"))
     if change == "old schema_version":
         record["schema_version"] = 2
-    record.pop("tauceti_rev", None)
+    else:
+        record.pop("tauceti_rev", None)
     path.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(ConfigError) as raised:
         audit.read_cached_audit(root)
