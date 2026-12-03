@@ -40,6 +40,9 @@ another.
 | Regular Sturm-Liouville problems | Separated boundary conditions on a compact interval; simple eigenvalues accumulating only at infinity with an orthonormal eigenbasis; ordering, lowest eigenvalue and zero count by Prüfer angles | compact symmetric operators, Green functions, Rayleigh quotients | `Teschl2012` |
 | Classical maximum principles and potential theory | The Hopf boundary point lemma and the strong maximum principle for non-divergence elliptic operators with first-order terms; the mean value property and its converse for continuous functions; C^2 regularity of the Newtonian potential of a bounded Hölder density | harmonic functions, Poisson integral, fundamental solution of the Laplacian | `GuerraOrriols2026`, `Viaclovsky2004` |
 | Stokes operator and Helmholtz projection | The Helmholtz decomposition of Bessel potential spaces on bounded Lipschitz domains, the divergence-free Stokes scale, domains of fractional powers of the Stokes operator with equivalent norms; the L^2 commutator estimate of the Laplacian and the Helmholtz projection for no-slip fields on smooth bounded domains, its sharp half-space constant, and the Stokes pressure as a harmonic Neumann solution | Lipschitz domains, complex interpolation, analytic semigroups, divergence equation | `MitreaMonniaux2008`, `LiuLiuPego2007` |
+| Extended (Aharonov-Bohm) electrodynamics | Field equations with the scalar S sourced by the extra current I = d_t rho + div j; the energy-momentum tensor, energy and momentum balances and force density with the I A term; gauge waves and media with non-conserved currents | Maxwell equations, wave equation, retarded potentials, conservation laws | `MinottiModanese2023`, `MinottiModanese2021` |
+| Fluctuation-induced forces out of thermal equilibrium | Scattering and integral-equation trace formulas for the Casimir force and heat transfer on bodies at different temperatures in an environment; the net force on an isolated body at a temperature other than its environment; numerical values for self-propulsion and self-rotation | fluctuation-dissipation theorem, dyadic Green functions, T-operators, Maxwell stress tensor | `KrugerEmigKardar2011`, `MullerKruger2016`, `Reid2017` |
+| Magneto-electric momentum in crossed fields | The conserved pseudo-momentum of a neutral bound system in crossed static fields with its one-loop vacuum contribution and mass renormalization; measurement of the momentum transferred to gases in crossed fields | Abraham and Minkowski force densities, nonrelativistic QED, mass renormalization | `KawkaVanTiggelen2010`, `RikkenVanTiggelen2011` |
 
 ## Entries
 
@@ -373,4 +376,60 @@ Entry format. Copy this shape, uncommented, under a topic heading:
 - **Kind:** paper
 - **Used for:** the L^2 bound on the commutator of the Laplacian and the Helmholtz projection for fields in H^2 ∩ H^1_0 on a bounded connected C^3 domain, and the Stokes pressure as a harmonic Neumann solution
 - **Mathlib:** `InnerProductSpace.HarmonicOnNhd` (rev 0df444a3); Helmholtz projection, Stokes pressure: none found, searched 2026-11-22
+- **Ledger:** none yet
+
+### [MinottiModanese2021] Quantum uncertainty and energy flux in extended electrodynamics
+- **Authors:** Minotti, F.; Modanese, G.
+- **Source:** Quantum Reports 3(4), 703-723 (2021), https://www.mdpi.com/2624-960X/3/4/44. arXiv numbering: (1) p. 1; (23)-(28) pp. 10-11; (33)-(35) pp. 15-16; (36)-(39) pp. 17-18; (42) p. 22. Copy read: arXiv:2108.07162v1, 2026-12-03; journal text not read, numbering not compared
+- **Kind:** paper
+- **Used for:** the energy-momentum tensor, energy and momentum balances and force density of extended (Aharonov-Bohm) electrodynamics
+- **Mathlib:** Maxwell equations, d'Alembert operator: none found, searched 2026-12-03 (rev 0df444a3)
+- **Ledger:** none yet
+
+### [MinottiModanese2023] Gauge waves generation and detection in Aharonov-Bohm electrodynamics
+- **Authors:** Minotti, F.; Modanese, G.
+- **Source:** Eur. Phys. J. C 83, 1086 (2023). DOI 10.1140/epjc/s10052-023-12274-4. arXiv numbering: (1)-(5) p. 2; Tab. I p. 4; (6)-(8) p. 4; (9) p. 5; (21a)-(22) p. 10; (27)-(28) p. 13; (39a)-(39e) p. 18; (50) p. 27. Copy read: arXiv:2310.13968v1, 2026-12-03; journal text not read, numbering not compared
+- **Kind:** paper
+- **Used for:** the field equations of extended (Aharonov-Bohm) electrodynamics with the scalar S and the extra current I, and the force density on matter
+- **Mathlib:** Maxwell equations, d'Alembert operator: none found, searched 2026-12-03 (rev 0df444a3); `InnerProductSpace.laplacianWithin` (rev 0df444a3)
+- **Ledger:** none yet
+
+### [KrugerEmigKardar2011] Non-equilibrium electromagnetic fluctuations: Heat transfer and interactions
+- **Authors:** Krüger, M.; Emig, T.; Kardar, M.
+- **Source:** Phys. Rev. Lett. 106, 210404 (2011). DOI 10.1103/PhysRevLett.106.210404. arXiv numbering: (1) p. 1; (3)-(6) p. 2. Copy read: arXiv:1102.3891v2, 2026-12-03; journal text not read, numbering not compared
+- **Kind:** paper
+- **Used for:** the field correlator of bodies at different temperatures in an environment, and force and heat flux as surface integrals around one body
+- **Mathlib:** none found, searched 2026-12-03
+- **Ledger:** none yet
+
+### [MullerKruger2016] Anisotropic particles near surfaces: Self-propulsion and friction
+- **Authors:** Müller, B.; Krüger, M.
+- **Source:** Phys. Rev. A 93, 032511 (2016). DOI 10.1103/PhysRevA.93.032511. arXiv numbering: (2)-(6) p. 2; (7)-(10) p. 3; (15), (16) p. 4; (19)-(22) p. 5; Figs. 6, 7 p. 7. Copy read: arXiv:1510.08376v2, 2026-12-03; journal text not read, numbering not compared
+- **Kind:** paper
+- **Used for:** the net non-equilibrium force on an isolated body of arbitrary shape and its small-size asymptotics; the lateral force near a plate
+- **Mathlib:** none found, searched 2026-12-03
+- **Ledger:** none yet
+
+### [Reid2017] Photon Torpedoes and Rytov Pinwheels: Integral-Equation Modeling of Non-Equilibrium Fluctuation-Induced Forces and Torques on Nanoparticles
+- **Authors:** Reid, M. T. H.; Miller, O. D.; Polimeridis, A. G.; Rodriguez, A. W.; Tomlinson, E. M.; Johnson, S. G.
+- **Source:** arXiv:1708.01985v1 (2017); no journal reference on the arXiv page, journal version not checked. (1d) p. 6; (9)-(11) p. 9; (14) p. 10; (16) p. 11; Fig. 3 p. 12; (17) p. 13; pp. 14, 16. Copy read: arXiv:1708.01985v1, 2026-12-03
+- **Kind:** paper
+- **Used for:** integral-equation trace formulas for non-equilibrium fluctuation-induced force and torque on bodies of arbitrary shape, and numerical values for warm particles in a cold environment
+- **Mathlib:** none found, searched 2026-12-03
+- **Ledger:** none yet
+
+### [KawkaVanTiggelen2010] Quantum Electrodynamics of Casimir Momentum: Momentum of the Quantum Vacuum?
+- **Authors:** Kawka, S.; van Tiggelen, B. A.
+- **Source:** Europhys. Lett. 89, 11002 (2010). DOI 10.1209/0295-5075/89/11002. arXiv numbering: (1) p. 1; (2)-(6) p. 2; (7), (8) p. 3; (9)-(11) p. 4. Copy read: arXiv:0908.4390v2, 2026-12-03; journal text not read, numbering not compared
+- **Kind:** paper
+- **Used for:** the conserved pseudo-momentum of a harmonic oscillator in crossed static fields and its one-loop vacuum contribution after mass renormalization
+- **Mathlib:** none found, searched 2026-12-03
+- **Ledger:** none yet
+
+### [RikkenVanTiggelen2011] Magneto-electric momentum transfer to atoms and molecules
+- **Authors:** Rikken, G. L. J. A.; van Tiggelen, B. A.
+- **Source:** arXiv:1107.5284v1 (2011); no journal reference on the arXiv page, journal version not checked. (1)-(3) PDF p. 1; (4), (5) PDF p. 2; Table I PDF p. 4. Copy read: arXiv:1107.5284v1, 2026-12-03
+- **Kind:** paper
+- **Used for:** measured momentum transfer to gases in crossed oscillating electric and static magnetic fields, compared with the Abraham force and with a vacuum-fluctuation contribution
+- **Mathlib:** none found, searched 2026-12-03
 - **Ledger:** none yet
