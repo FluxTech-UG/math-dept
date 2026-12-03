@@ -15,10 +15,11 @@
       "type": "\u2200 (n : Nat), n + 0 = n"
     }
   },
-  "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "mathlib_rev": "v4.33.1",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "2222222222222222222222222222222222222222",
   "ok": true,
-  "schema_version": 2,
+  "schema_version": 3,
   "sorry_violations": [],
-  "sources_sha256": "eb8593baf49c65fa1b0f0a9c65e4f24adcace51e9f34fc04b96ce95457c1567f"
+  "sources_sha256": "2aedb18291346ca59962b0c6d52e95b54cd7a507c41b950a02497e982ecb5f1b",
+  "tauceti_rev": "1111111111111111111111111111111111111111"
 }

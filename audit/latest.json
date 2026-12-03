@@ -2184,7 +2184,8 @@
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "ok": true,
-  "schema_version": 2,
+  "schema_version": 3,
   "sorry_violations": [],
-  "sources_sha256": "aa7adfbb09efea6be686fde527be7ae5b11db925eb4fb657179aded9c77671c1"
+  "sources_sha256": "7f7f5f9169f19d39f19cf0fc2cd626c2386f6cb224b5d78405797a4ccee47800",
+  "tauceti_rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 }

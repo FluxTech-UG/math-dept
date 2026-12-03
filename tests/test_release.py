@@ -11,6 +11,7 @@ and keeps the suite runnable without a toolchain.
 """
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -42,6 +43,16 @@ def map_writer(monkeypatch):
         monkeypatch.setattr(release, "_require_outline", lambda: None, raising=False)
 
 
+@pytest.fixture(autouse=True)
+def checks_run_this_package(monkeypatch):
+    """The release verifies each repo with `python -m mdept.check` in a subprocess whose
+    working folder is the staged repo, so without this it imports whichever `mdept` is
+    installed rather than the one under test."""
+    package_root = str(Path(release.__file__).resolve().parent.parent)
+    paths = [package_root] + [p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p]
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(paths))
+
+
 def collapse(text: str) -> str:
     """Text with every run of whitespace made one space, so a wrapped quote still matches."""
     return " ".join(text.split())
@@ -64,6 +75,7 @@ def write_audit(root: Path, declarations: dict, sources_sha: str) -> None:
         "sources_sha256": sources_sha,
         "lean_toolchain": "leanprover/lean4:v4.36.0",
         "mathlib_rev": "fixture",
+        "tauceti_rev": "fixture",
         "declarations": declarations,
         "counterexamples": {},
     }

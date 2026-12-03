@@ -273,31 +273,37 @@ _The anchor grammar: what a provenance anchor may say, and how it resolves._
 
 ### mdept/audit.py
 _Three guards over the Lean side, and the JSON contract the ledger reads._
-- const LEAN_ENTRY_DIRS  ·L33
-- const SORRY_RE  ·L34
-- const NAMESPACE_RE  ·L35
-- const ENTRY_STEM_RE  ·L36
-- const AUDIT_SCRIPT  ·L37
-- const CACHED_AUDIT  ·L38
-- const ALLOWLIST  ·L39
-- const SCHEMA_VERSION  ·L40
-- strip_lean_comments(text: str) -> str  ·L46: Blank out `--` line comments and nested `/- -/` blocks, preserving lines.
-- lean_files(root: Path) -> list[Path]  ·L76: Every .lean file under this repo's Lean libraries, sorted by path.
-- sources_sha256(root: Path) -> str  ·L84: A digest over every Lean source, so a cached audit can be refused when stale.
-- type_hash(pretty_type: str) -> str  ·L96: The frozen-statement hash: sha256 of the compiler's pretty-printed type.
-- sorry_violations(root: Path) -> list[dict]  ·L101: Every breach of the `sorry` fence and the entry-file naming rules.
-- read_allowlist(root: Path) -> list[tuple[str, str]]  ·L140: `<decl> <axiom>` pairs from audit/axiom-allowlist.txt. Comments start with #.
-- lean_available() -> bool  ·L163
-- _require_lake() -> None  ·L167
-- _run(command: list[str], root: Path, timeout: int) -> subprocess.CompletedProcess  ·L175
-- run_axiom_audit(root: Path, build_timeout: int=3600, audit_timeout: int=1800) -> dict  ·L179: Build the package, run the Lean audit script, and parse its JSON lines.
-- toolchain(root: Path) -> str  ·L208
-- mathlib_rev(root: Path) -> str  ·L213: The Mathlib revision Lake actually resolved, from the committed manifest.
-- counterexample_report(root: Path) -> dict  ·L225
-- full_audit(root: Path) -> dict  ·L231: The cached contract: `python -m mdept.audit all --json --write audit/latest.json`.
-- read_cached_audit(root: Path) -> dict  ·L251
-- _require_audit_shape(path: Path, data: dict) -> None  ·L264: Check the shape, not only the version number it claims.
-- main(argv: list[str] | None=None) -> int  ·L292
+- const LEAN_ENTRY_DIRS  ·L37
+- const SORRY_RE  ·L38
+- const NAMESPACE_RE  ·L39
+- const ENTRY_STEM_RE  ·L40
+- const AUDIT_SCRIPT  ·L41
+- const CACHED_AUDIT  ·L42
+- const ALLOWLIST  ·L43
+- const TOOLCHAIN_FILE  ·L44
+- const MANIFEST_FILE  ·L45
+- const VERSION_FILES  ·L46
+- const SCHEMA_VERSION  ·L47
+- strip_lean_comments(text: str) -> str  ·L53: Blank out `--` line comments and nested `/- -/` blocks, preserving lines.
+- lean_files(root: Path) -> list[Path]  ·L83: Every .lean file under this repo's Lean libraries, sorted by path.
+- sources_sha256(root: Path) -> str  ·L91: A digest over every Lean source and the version files, so a cached audit can be
+- type_hash(pretty_type: str) -> str  ·L110: The frozen-statement hash: sha256 of the compiler's pretty-printed type.
+- sorry_violations(root: Path) -> list[dict]  ·L115: Every breach of the `sorry` fence and the entry-file naming rules.
+- read_allowlist(root: Path) -> list[tuple[str, str]]  ·L154: `<decl> <axiom>` pairs from audit/axiom-allowlist.txt. Comments start with #.
+- lean_available() -> bool  ·L177
+- _require_lake() -> None  ·L181
+- _run(command: list[str], root: Path, timeout: int) -> subprocess.CompletedProcess  ·L189
+- run_axiom_audit(root: Path, build_timeout: int=3600, audit_timeout: int=1800) -> dict  ·L193: Build the package, run the Lean audit script, and parse its JSON lines.
+- toolchain(root: Path) -> str  ·L222
+- const MATHLIB_PACKAGE  ·L227
+- const TAUCETI_PACKAGE  ·L228
+- package_rev(root: Path, name: str) -> str  ·L231: The revision Lake actually resolved for package `name`, from the committed manifest.
+- counterexample_report(root: Path) -> dict  ·L250
+- full_audit(root: Path) -> dict  ·L256: The cached contract: `python -m mdept.audit all --json --write audit/latest.json`.
+- read_cached_audit(root: Path) -> dict  ·L277
+- const REVISION_FIELDS  ·L291
+- _require_audit_shape(path: Path, data: dict) -> None  ·L294: Check the shape, not only the version number it claims.
+- main(argv: list[str] | None=None) -> int  ·L331
 
 ### mdept/bench.py
 _The search benchmark: does `mdept.query` find the entry a consumer means, from the consumer's words?_
@@ -387,55 +393,55 @@ _Ledger invariants I1 to I23._
 - i4_status_evidence(ctx: Context) -> None  ·L420
 - _require_how(ctx: Context, entry, settled) -> None  ·L479
 - i5_formal_pointer(ctx: Context) -> None  ·L489
-- i6_counterexamples(ctx: Context) -> None  ·L530
-- i7_raised_by(ctx: Context) -> None  ·L574: Every anchor is a form of the grammar, and resolves to one place.
-- _check_anchor(ctx: Context, where: str, field_name: str, source) -> None  ·L600
-- _consumer_path(ctx: Context, repo: str, invariant: str='I7 raised-by') -> Path  ·L639
-- i8_links(ctx: Context) -> None  ·L656
-- const _IMPLIED_BY  ·L679
-- const _IMPLIES  ·L680
-- const _ESTABLISHED  ·L681
-- i9a_no_contradiction(ctx: Context) -> None  ·L684: A pair this repo cannot resolve is skipped: in the public repo that is a held ID
-- i9b_inheritance_notice(ctx: Context) -> None  ·L709: The one informational check. Its notices are section 7 of the generated index.
-- i10_cited_sources(ctx: Context) -> None  ·L719
-- i11_tag_sync(ctx: Context) -> None  ·L746
-- i12_dangling_references(ctx: Context) -> None  ·L774
-- _released_lean_pointers(ctx: Context, path: Path, text: str) -> None  ·L798: Public run: a prose pointer into the private library at a Lean file this repo holds fails.
-- _bibliography_ledger_lines(ctx: Context) -> None  ·L812: Public run: a bibliography `Ledger` line names only entries the public ledger holds.
-- _dangling_ids(ctx: Context, path: Path, text: str) -> None  ·L830
-- reference_surfaces(root: Path) -> list[Path]  ·L837: Every markdown file under `root` that I12 scans (`REFERENCE_SURFACES`), templates,
-- i13_inbox(ctx: Context) -> None  ·L855: Each request's lifecycle; every failing request is reported, each by its first violation.
-- _check_request(request) -> None  ·L867
-- i14_request_backlinks(ctx: Context) -> None  ·L901: Entries and requests name each other; every failing entry and every failing Outcome id
-- _check_entry_backlink(ctx: Context, entry, token: str, stems: dict) -> None  ·L922
-- _check_outcome_claim(ctx: Context, request, token: str) -> None  ·L936
-- const WRAP_WINDOW  ·L950
-- citation_text(lines: list[str], index: int, token: str) -> str  ·L953: The text that must carry `token`'s status word for its citation on `lines[index]`.
-- i15_consumer_citations(ctx: Context) -> None  ·L967: Every line of a listed file that names an entry carries its status word.
-- i16_generated_views(ctx: Context) -> None  ·L1039
-- i17_prose(ctx: Context) -> None  ·L1061
-- i18_dates(ctx: Context) -> None  ·L1075
-- i19_attempt_records(ctx: Context) -> None  ·L1094
-- i20_sorry_fence(ctx: Context) -> None  ·L1125: Every breach of the sorry fence in a file this run counts, one per line.
-- i21_unlisted_citations(ctx: Context) -> None  ·L1137: Every entry mention in a listed consumer appears in that entry's `cited_by`.
-- i22_fidelity_after_statement(ctx: Context) -> None  ·L1194: A `statement` row in an attempt record is followed by a `fidelity` row.
-- _public_text_files(root: Path) -> list[Path]  ·L1230: The files I23 reads: git's tracked and untracked-but-not-ignored files when `root`
-- i23_public_text(ctx: Context) -> None  ·L1258: Public run: no tracked text file names the private working setup (`PRIVATE_MACHINERY`).
-- const INVARIANTS  ·L1313
-- bibliography_path(root: Path, kind: str) -> Path  ·L1341: The bibliography this repo checks against.
-- build_context(root: Path, run_counterexamples: bool, family: bool, lean: bool, scope: list[str] | None=None) -> Context  ·L1361
-- _apply_scope(ctx: Context, scope: list[str], family: bool, lean: bool) -> None  ·L1417: Narrow the context to the named entries, refusing the modes that read the whole tree.
-- run(root: Path | str | None=None, run_counterexamples: bool=False, family: bool=False, lean: bool=False, entries: list[str] | None=None) -> Context  ·L1441: Run every invariant in order and report every one that fails.
-- const BASELINE_INVARIANTS  ·L1479
-- _baseline_matches(item: dict, line: str) -> bool  ·L1482
-- apply_baseline(failures: list[str], ctx: Context, complete: bool) -> list[str]  ·L1487: The failures left once the declared consumer-owned ones are taken out.
-- _with_notices(error: CheckError, ctx: Context) -> CheckError  ·L1528: Carry the run's notices on its failure, so a red run still prints them.
-- const _FAILURE_INVARIANT_RE  ·L1536
-- const _FAILURE_CRASH_RE  ·L1538
-- failure_report(message: str, config_error: bool) -> list[str]  ·L1541: A failed run's stderr: every line of the report opening with `FAIL `, then the count.
-- _keyed_lines(message: str, config_error: bool) -> list[tuple[str | None, str]]  ·L1560: Each line of a failed run's message with the key it counts under, None for a continuation.
-- failure_lines(message: str, config_error: bool) -> list[str]  ·L1576: The failures of a failed run, one string each, as `failure_report` counts them.
-- main(argv: list[str] | None=None) -> int  ·L1591
+- i6_counterexamples(ctx: Context) -> None  ·L531
+- i7_raised_by(ctx: Context) -> None  ·L575: Every anchor is a form of the grammar, and resolves to one place.
+- _check_anchor(ctx: Context, where: str, field_name: str, source) -> None  ·L601
+- _consumer_path(ctx: Context, repo: str, invariant: str='I7 raised-by') -> Path  ·L640
+- i8_links(ctx: Context) -> None  ·L657
+- const _IMPLIED_BY  ·L680
+- const _IMPLIES  ·L681
+- const _ESTABLISHED  ·L682
+- i9a_no_contradiction(ctx: Context) -> None  ·L685: A pair this repo cannot resolve is skipped: in the public repo that is a held ID
+- i9b_inheritance_notice(ctx: Context) -> None  ·L710: The one informational check. Its notices are section 7 of the generated index.
+- i10_cited_sources(ctx: Context) -> None  ·L720
+- i11_tag_sync(ctx: Context) -> None  ·L747
+- i12_dangling_references(ctx: Context) -> None  ·L775
+- _released_lean_pointers(ctx: Context, path: Path, text: str) -> None  ·L799: Public run: a prose pointer into the private library at a Lean file this repo holds fails.
+- _bibliography_ledger_lines(ctx: Context) -> None  ·L813: Public run: a bibliography `Ledger` line names only entries the public ledger holds.
+- _dangling_ids(ctx: Context, path: Path, text: str) -> None  ·L831
+- reference_surfaces(root: Path) -> list[Path]  ·L838: Every markdown file under `root` that I12 scans (`REFERENCE_SURFACES`), templates,
+- i13_inbox(ctx: Context) -> None  ·L856: Each request's lifecycle; every failing request is reported, each by its first violation.
+- _check_request(request) -> None  ·L868
+- i14_request_backlinks(ctx: Context) -> None  ·L902: Entries and requests name each other; every failing entry and every failing Outcome id
+- _check_entry_backlink(ctx: Context, entry, token: str, stems: dict) -> None  ·L923
+- _check_outcome_claim(ctx: Context, request, token: str) -> None  ·L937
+- const WRAP_WINDOW  ·L951
+- citation_text(lines: list[str], index: int, token: str) -> str  ·L954: The text that must carry `token`'s status word for its citation on `lines[index]`.
+- i15_consumer_citations(ctx: Context) -> None  ·L968: Every line of a listed file that names an entry carries its status word.
+- i16_generated_views(ctx: Context) -> None  ·L1040
+- i17_prose(ctx: Context) -> None  ·L1062
+- i18_dates(ctx: Context) -> None  ·L1076
+- i19_attempt_records(ctx: Context) -> None  ·L1095
+- i20_sorry_fence(ctx: Context) -> None  ·L1126: Every breach of the sorry fence in a file this run counts, one per line.
+- i21_unlisted_citations(ctx: Context) -> None  ·L1138: Every entry mention in a listed consumer appears in that entry's `cited_by`.
+- i22_fidelity_after_statement(ctx: Context) -> None  ·L1195: A `statement` row in an attempt record is followed by a `fidelity` row.
+- _public_text_files(root: Path) -> list[Path]  ·L1231: The files I23 reads: git's tracked and untracked-but-not-ignored files when `root`
+- i23_public_text(ctx: Context) -> None  ·L1259: Public run: no tracked text file names the private working setup (`PRIVATE_MACHINERY`).
+- const INVARIANTS  ·L1314
+- bibliography_path(root: Path, kind: str) -> Path  ·L1342: The bibliography this repo checks against.
+- build_context(root: Path, run_counterexamples: bool, family: bool, lean: bool, scope: list[str] | None=None) -> Context  ·L1362
+- _apply_scope(ctx: Context, scope: list[str], family: bool, lean: bool) -> None  ·L1418: Narrow the context to the named entries, refusing the modes that read the whole tree.
+- run(root: Path | str | None=None, run_counterexamples: bool=False, family: bool=False, lean: bool=False, entries: list[str] | None=None) -> Context  ·L1442: Run every invariant in order and report every one that fails.
+- const BASELINE_INVARIANTS  ·L1480
+- _baseline_matches(item: dict, line: str) -> bool  ·L1483
+- apply_baseline(failures: list[str], ctx: Context, complete: bool) -> list[str]  ·L1488: The failures left once the declared consumer-owned ones are taken out.
+- _with_notices(error: CheckError, ctx: Context) -> CheckError  ·L1529: Carry the run's notices on its failure, so a red run still prints them.
+- const _FAILURE_INVARIANT_RE  ·L1537
+- const _FAILURE_CRASH_RE  ·L1539
+- failure_report(message: str, config_error: bool) -> list[str]  ·L1542: A failed run's stderr: every line of the report opening with `FAIL `, then the count.
+- _keyed_lines(message: str, config_error: bool) -> list[tuple[str | None, str]]  ·L1561: Each line of a failed run's message with the key it counts under, None for a continuation.
+- failure_lines(message: str, config_error: bool) -> list[str]  ·L1577: The failures of a failed run, one string each, as `failure_report` counts them.
+- main(argv: list[str] | None=None) -> int  ·L1592
 
 ### mdept/comments.py
 _File the comment issues of the private tracker into the private inbox, one file each._
@@ -904,22 +910,22 @@ _Random search for numeric leads._
 _Settle one ledger entry: the one way a lead sets `status` and `provenance.settled_by`._
 - _iso(value: str, flag: str) -> str  ·L53
 - _formal_pointer(root: Path, entry_id: str, front: dict, decl: str | None, proven: bool) -> dict  ·L63: `formal.decl`, `formal.file` and `statement_hash` read off the cached audit.
-- plan(root: Path, entry_id: str, front: dict, status: str, *, by: str | None, model: str | None, how: str | None, date: str | None, checked_by: str | None, decl: str | None, merged_into: str | None) -…  ·L102: The settled fields as {dotted path: value}, every flag validated first.
-- _scalar(value) -> str  ·L161: One YAML scalar as it reads back: plain where plain parses to itself.
-- _indent(line: str) -> int  ·L174
-- _ending(line: str) -> str  ·L178
-- class _Front  ·L182: The front-matter lines of one entry, edited in place one key at a time.
-  - __init__(self, text: str, where: str)  ·L185
-  - _refuse(self, key: str, why: str)  ·L195
-  - _find(self, key: str, start: int, stop: int, indent: int) -> int  ·L199
-  - _block(self, key: str, at: int) -> tuple[int, int, int]  ·L206: (first child, stop, child indent) of the block whose key line is `at`.
-  - _locate(self, dotted: str) -> tuple[int, int]  ·L221: (line index, indent) of a dotted key, walking blocks from the top level.
-  - set_scalar(self, dotted: str, value) -> None  ·L232
-  - set_settled_by(self, value: dict | None) -> None  ·L239
-  - text(self) -> str  ·L261
-- _apply(front: dict, changes: dict) -> dict  ·L265
-- settle(root: Path | str, entry_id: str, status: str, *, by: str | None=None, model: str | None=None, how: str | None=None, date: str | None=None, checked_by: str | None=None, decl: str | None=None, m…  ·L276: Write the settlement into the entry file; return the fields written. Refuses before writing.
-- main(argv: list[str] | None=None) -> int  ·L317
+- plan(root: Path, entry_id: str, front: dict, status: str, *, by: str | None, model: str | None, how: str | None, date: str | None, checked_by: str | None, decl: str | None, merged_into: str | None) -…  ·L103: The settled fields as {dotted path: value}, every flag validated first.
+- _scalar(value) -> str  ·L162: One YAML scalar as it reads back: plain where plain parses to itself.
+- _indent(line: str) -> int  ·L175
+- _ending(line: str) -> str  ·L179
+- class _Front  ·L183: The front-matter lines of one entry, edited in place one key at a time.
+  - __init__(self, text: str, where: str)  ·L186
+  - _refuse(self, key: str, why: str)  ·L196
+  - _find(self, key: str, start: int, stop: int, indent: int) -> int  ·L200
+  - _block(self, key: str, at: int) -> tuple[int, int, int]  ·L207: (first child, stop, child indent) of the block whose key line is `at`.
+  - _locate(self, dotted: str) -> tuple[int, int]  ·L222: (line index, indent) of a dotted key, walking blocks from the top level.
+  - set_scalar(self, dotted: str, value) -> None  ·L233
+  - set_settled_by(self, value: dict | None) -> None  ·L240
+  - text(self) -> str  ·L262
+- _apply(front: dict, changes: dict) -> dict  ·L266
+- settle(root: Path | str, entry_id: str, status: str, *, by: str | None=None, model: str | None=None, how: str | None=None, date: str | None=None, checked_by: str | None=None, decl: str | None=None, m…  ·L277: Write the settlement into the entry file; return the fields written. Refuses before writing.
+- main(argv: list[str] | None=None) -> int  ·L318
 
 ### mdept/site.py
 _The reading site: one HTML page per ledger entry, and an index, built from the ledger._
@@ -1080,6 +1086,14 @@ _A toy consumer module: the bound it leans on is not settled._
 _MD_0002 claims that every integer strictly exceeds its own square._
 - refute() -> Witness  ·L6
 
+### tests/test_audit_record.py
+_The cached audit names what it was built against, and goes stale when that moves._
+- const FIXTURES  ·L17
+- stage(tmp_path: Path) -> Path  ·L20
+- test_tauceti_rev_is_read_from_the_manifest(tmp_path)  ·L26
+- @pytest.mark.parametrize test_a_version_file_alone_changes_the_digest(tmp_path, name, text)  ·L41
+- @pytest.mark.parametrize test_an_old_record_is_refused(tmp_path, change)  ·L49
+
 ### tests/test_axiom_audit.py
 _Guard: every audited declaration rests on the standard axioms._
 - const REPO_ROOT  ·L21
@@ -1109,24 +1123,25 @@ _The validator refuses what would otherwise pass unseen, driven by a fixture led
 
 ### tests/test_release.py
 _A release publishes an entry and keeps its private provenance private._
-- const FIXTURES  ·L21
-- const BASES  ·L22
-- const ENTRY  ·L24
-- const LEAN_PRIVATE  ·L25
-- const LEAN_PUBLIC  ·L26
-- const TYPE_0007  ·L27
-- const TYPE_0001  ·L28
-- const TYPE_0008  ·L29
-- const TYPES  ·L30
-- @pytest.fixture map_writer(monkeypatch)  ·L34: A release rewrites `docs/MAP.md` with `repo-outline`, a family tool CI does not carry.
-- collapse(text: str) -> str  ·L45: Text with every run of whitespace made one space, so a wrapped quote still matches.
-- stage(tmp_path: Path, name: str='work') -> Path  ·L50: A throwaway copy of the fixture pair, laid out as siblings.
-- write_audit(root: Path, declarations: dict, sources_sha: str) -> None  ·L59
-- audit_of_disk(root: Path) -> None  ·L76: What `make lean` would cache for `root` as it stands: one record per Lean file on disk.
-- install_fake_audit(monkeypatch) -> list  ·L92: Replace the release's Lean audit with `audit_of_disk`; the list records each call's root.
-- prepare(tmp_path: Path, monkeypatch) -> tuple[Path, Path]  ·L104: Stage the pair regenerated, with both audits fresh for the tree as it is, and fake the audit runner.
-- test_release_lands_the_entry_and_both_repos_still_validate(tmp_path, monkeypatch)  ·L118
-- test_release_refuses_a_body_that_quotes_its_application(tmp_path, monkeypatch)  ·L149: A body quoting the private application, wrapped over two lines, is refused before anything moves.
+- const FIXTURES  ·L22
+- const BASES  ·L23
+- const ENTRY  ·L25
+- const LEAN_PRIVATE  ·L26
+- const LEAN_PUBLIC  ·L27
+- const TYPE_0007  ·L28
+- const TYPE_0001  ·L29
+- const TYPE_0008  ·L30
+- const TYPES  ·L31
+- @pytest.fixture map_writer(monkeypatch)  ·L35: A release rewrites `docs/MAP.md` with `repo-outline`, a family tool CI does not carry.
+- @pytest.fixture checks_run_this_package(monkeypatch)  ·L47: The release verifies each repo with `python -m mdept.check` in a subprocess whose
+- collapse(text: str) -> str  ·L56: Text with every run of whitespace made one space, so a wrapped quote still matches.
+- stage(tmp_path: Path, name: str='work') -> Path  ·L61: A throwaway copy of the fixture pair, laid out as siblings.
+- write_audit(root: Path, declarations: dict, sources_sha: str) -> None  ·L70
+- audit_of_disk(root: Path) -> None  ·L88: What `make lean` would cache for `root` as it stands: one record per Lean file on disk.
+- install_fake_audit(monkeypatch) -> list  ·L104: Replace the release's Lean audit with `audit_of_disk`; the list records each call's root.
+- prepare(tmp_path: Path, monkeypatch) -> tuple[Path, Path]  ·L116: Stage the pair regenerated, with both audits fresh for the tree as it is, and fake the audit runner.
+- test_release_lands_the_entry_and_both_repos_still_validate(tmp_path, monkeypatch)  ·L130
+- test_release_refuses_a_body_that_quotes_its_application(tmp_path, monkeypatch)  ·L161: A body quoting the private application, wrapped over two lines, is refused before anything moves.
 
 ## Lean
 

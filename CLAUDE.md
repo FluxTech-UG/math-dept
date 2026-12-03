@@ -112,7 +112,8 @@ proving it. A Tau Ceti definition used in a Statement is read in the fidelity ch
 our own: its unfolded meaning is what the round trip compares. Tau Ceti has no binary
 cache here, so only the modules our files import are built, from source. A version step
 moves Mathlib, Tau Ceti and `lean-toolchain` together, to the release tags of one
-toolchain.
+toolchain, and ends with `make lean`: the cached audit records both revisions, and its
+digest covers `lean-toolchain` and `lake-manifest.json`, so it reads as stale until then.
 
 ## `sorry` lives only under `MathDept/Conjectures/`
 
@@ -172,7 +173,7 @@ never be the evidence that settles one.
 |---|---|
 | `make check` | The validator, the generated-view drift guards, the search bench gate, the site check, and the `sorry` fence. Counterexamples and the Lean audit are their own targets. |
 | `make regen` | Rewrites the generated views: `ledger/INDEX.md`, `ledger/CATALOG.md`, `ledger/EDGES.tsv`, `ledger.json`, `MathDept.lean`, `docs/MAP.md`. |
-| `make lean` | `lake build`, then the axiom audit, cached to `audit/latest.json`. |
+| `make lean` | `lake build`, then the axiom audit, cached to `audit/latest.json` with the toolchain, the Mathlib and Tau Ceti revisions Lake resolved, and one digest over the Lean sources, `lean-toolchain` and `lake-manifest.json`. |
 | `make counterexamples` | Loads and verifies every script in `counterexamples/`. |
 | `make test` | The pytest suite: the axiom audit of the real Lean results, every counterexample witness, the validator's refusals of a status without its support, a drifted statement and private words in public text, and a release that keeps private provenance private. |
 | `make site` | Builds the reading site into `build/site/` (gitignored); the `site` workflow publishes it to GitHub Pages on every push to `main`. |
@@ -199,7 +200,8 @@ Underneath those:
   listing instead of calling `gh`.
 - `python -m mdept.check [--run-counterexamples] [--family] [--lean]` validates the
   ledger. `--lean` reads the cached audit JSON and fails if it is stale against the Lean
-  sources. `--family` resolves sibling repos through the private repo's `repos.yaml`, so
+  sources or the version files (a version step with no `make lean` is stale), and
+  refuses a record of an older schema. `--family` resolves sibling repos through the private repo's `repos.yaml`, so
   it belongs to a session in `math-dept-private`.
 - `python -m mdept.check --entry MD_0007 [--entry ...]` is one entry's gate while other
   sessions share the checkout: every invariant over the named entries and their own

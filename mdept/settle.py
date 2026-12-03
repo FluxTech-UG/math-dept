@@ -70,7 +70,8 @@ def _formal_pointer(root: Path, entry_id: str, front: dict, decl: str | None,
     data = audit_mod.read_cached_audit(root)
     if data.get("sources_sha256") != audit_mod.sources_sha256(root):
         raise ConfigError(
-            f"{audit_mod.CACHED_AUDIT} is stale against the Lean sources on disk; run `make lean` "
+            f"{audit_mod.CACHED_AUDIT} is stale against the Lean sources and version files on disk; "
+            "run `make lean` "
             "before settling, so the hash is the type that compiles now")
     name = decl or (front.get("formal") or {}).get("decl") or f"MathDept.{entry_id}.statement"
     if not schema.DECL_RE.match(name):

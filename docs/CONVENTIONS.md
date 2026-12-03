@@ -167,7 +167,7 @@ now, and dated attempts live in the private `triage/` record.
 |---|---|---|
 | `make check` | `python -m mdept.check`, `python -m mdept.index --check`, `python -m mdept.bench --check`, `python -m mdept.site --repo . --check`, `python -m mdept.audit sorry`, `python scripts/gen_root.py --check`, `repo-outline --check` | before every commit |
 | `make regen` | `python scripts/gen_root.py --write`, `python -m mdept.index`, `repo-outline --write` | after adding or moving an entry, a Lean file, or a symbol |
-| `make lean` | `python -m mdept.audit all --json --write audit/latest.json` | after any Lean change, to refresh what `--lean` reads |
+| `make lean` | `python -m mdept.audit all --json --write audit/latest.json` | after any Lean change or version step, to refresh what `--lean` reads |
 | `make counterexamples` | `python -m mdept.refute --all` | to re-verify every witness |
 | `make test` | `python -m pytest -v` | before a milestone commit |
 | `make site` | `python -m mdept.site --repo . --out build/site` | to read the site locally; `build/site/` is gitignored and the `site` workflow publishes it to GitHub Pages on every push to `main` |

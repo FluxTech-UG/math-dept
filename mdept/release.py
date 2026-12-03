@@ -32,7 +32,7 @@ written, so a body that quotes the dropped document path or reasoning refuses
 the release: once the public repo is pushed, published text cannot be taken back.
 
 Several IDs release as one batch. A batch moves every entry, regenerates each
-repo once, re-runs the Lean audit once in each repo whose Lean sources changed,
+repo once, re-runs the Lean audit once in each repo whose audit digest changed,
 and verifies each repo once. Within a batch an entry may import the module of
 another entry in the same batch; outside it, an import of a private module
 refuses the release.

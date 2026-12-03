@@ -11,9 +11,13 @@ Run: `python -m mdept.audit {sorry|axioms|counterexamples|all} [--json] [--write
 - `counterexamples` executes every artifact and records whether its witness
   verified and whether it is exact.
 
-`all --json --write audit/latest.json` produces the cached contract. The ledger
-checker never invokes Lean; it reads that file and refuses it when
-`sources_sha256` no longer matches the Lean sources on disk.
+`all --json --write audit/latest.json` produces the cached contract. It records
+the toolchain (`lean_toolchain`) and the Mathlib and Tau Ceti revisions Lake
+resolved (`mathlib_rev`, `tauceti_rev`), and `sources_sha256`, one digest over
+every Lean source and the two version files `lean-toolchain` and
+`lake-manifest.json`. The ledger checker never invokes Lean; it reads that file
+and refuses it when `sources_sha256` no longer matches the repo on disk, so a
+version step with no rebuild leaves the cached audit stale.
 """
 
 from __future__ import annotations
@@ -37,7 +41,10 @@ ENTRY_STEM_RE = re.compile(r"^MD_\d{4}$")
 AUDIT_SCRIPT = "scripts/AxiomAudit.lean"
 CACHED_AUDIT = "audit/latest.json"
 ALLOWLIST = "audit/axiom-allowlist.txt"
-SCHEMA_VERSION = 2
+TOOLCHAIN_FILE = "lean-toolchain"
+MANIFEST_FILE = "lake-manifest.json"
+VERSION_FILES = (TOOLCHAIN_FILE, MANIFEST_FILE)
+SCHEMA_VERSION = 3
 
 
 # --- Lean source scanning (no toolchain required) ---------------------------
@@ -82,10 +89,17 @@ def lean_files(root: Path) -> list[Path]:
 
 
 def sources_sha256(root: Path) -> str:
-    """A digest over every Lean source, so a cached audit can be refused when stale."""
+    """A digest over every Lean source and the version files, so a cached audit can be
+    refused when stale: after a Lean edit, and after a version step (a new toolchain or
+    manifest) with no rebuild. A repo without either version file is refused."""
     root = Path(root).resolve()
+    version_files = [root / name for name in VERSION_FILES]
+    missing = [path.name for path in version_files if not path.is_file()]
+    if missing:
+        raise ConfigError(f"{root}: {', '.join(missing)} missing; the audit digest covers "
+                          "the Lean sources and both version files")
     digest = hashlib.sha256()
-    for path in lean_files(root):
+    for path in version_files + lean_files(root):
         digest.update(str(path.relative_to(root)).encode("utf-8"))
         digest.update(b"\0")
         digest.update(path.read_bytes())
@@ -206,20 +220,31 @@ def run_axiom_audit(root: Path, build_timeout: int = 3600, audit_timeout: int = 
 
 
 def toolchain(root: Path) -> str:
-    path = Path(root) / "lean-toolchain"
+    path = Path(root) / TOOLCHAIN_FILE
     return path.read_text(encoding="utf-8").strip() if path.is_file() else ""
 
 
-def mathlib_rev(root: Path) -> str:
-    """The Mathlib revision Lake actually resolved, from the committed manifest."""
-    path = Path(root) / "lake-manifest.json"
+MATHLIB_PACKAGE = "mathlib"
+TAUCETI_PACKAGE = "TauCeti"
+
+
+def package_rev(root: Path, name: str) -> str:
+    """The revision Lake actually resolved for package `name`, from the committed manifest.
+
+    A missing manifest, a package it does not list, or a package with no revision is
+    refused: the cached audit records these revisions, and an empty one says nothing.
+    """
+    path = Path(root) / MANIFEST_FILE
     if not path.is_file():
-        return ""
+        raise ConfigError(f"{path} does not exist; `lake build` writes it")
     manifest = json.loads(path.read_text(encoding="utf-8"))
     for package in manifest.get("packages", []):
-        if package.get("name") == "mathlib":
-            return package.get("rev") or package.get("inputRev") or ""
-    return ""
+        if package.get("name") == name:
+            rev = package.get("rev") or package.get("inputRev")
+            if not rev:
+                raise ConfigError(f"{path}: package {name!r} has no rev")
+            return rev
+    raise ConfigError(f"{path}: no package named {name!r}")
 
 
 def counterexample_report(root: Path) -> dict:
@@ -242,7 +267,8 @@ def full_audit(root: Path) -> dict:
         "sorry_violations": violations,
         "sources_sha256": sources_sha256(root),
         "lean_toolchain": toolchain(root),
-        "mathlib_rev": mathlib_rev(root),
+        "mathlib_rev": package_rev(root, MATHLIB_PACKAGE),
+        "tauceti_rev": package_rev(root, TAUCETI_PACKAGE),
         "declarations": declarations,
         "counterexamples": counterexamples,
     }
@@ -255,20 +281,33 @@ def read_cached_audit(root: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema_version") != SCHEMA_VERSION:
         raise ConfigError(
-            f"{CACHED_AUDIT} is schema_version {data.get('schema_version')}, this package reads {SCHEMA_VERSION}"
+            f"{CACHED_AUDIT} is schema_version {data.get('schema_version')}, this package reads "
+            f"{SCHEMA_VERSION}; regenerate it with `make lean`"
         )
     _require_audit_shape(path, data)
     return data
 
 
+REVISION_FIELDS = ("lean_toolchain", "mathlib_rev", "tauceti_rev")
+
+
 def _require_audit_shape(path: Path, data: dict) -> None:
     """Check the shape, not only the version number it claims.
 
-    A hand-edited version bump over version 1 content passes a version check and
-    then fails deep inside a report loop with a TypeError, which says nothing
-    about the file that caused it. The counterexample report is the part that
-    changed shape, so it is the part worth asserting.
+    A hand-edited version number over older content passes a version check and
+    then fails deep inside a report loop with a TypeError, or reads as current
+    without the revisions it was built against, and neither says which file
+    caused it. The revision fields and the per-artifact counterexample report
+    are the parts worth asserting.
     """
+    for field in REVISION_FIELDS:
+        value = data.get(field)
+        if not isinstance(value, str) or not value:
+            raise ConfigError(
+                f"{path}: field {field!r} is missing or empty; a schema_version {SCHEMA_VERSION} "
+                "audit records the toolchain and the Mathlib and Tau Ceti revisions. "
+                "Regenerate it with `make lean`."
+            )
     report = data.get("counterexamples")
     if not isinstance(report, dict):
         raise ConfigError(f"{path}: 'counterexamples' is not a mapping of entry ID to artifacts")
@@ -280,8 +319,8 @@ def _require_audit_shape(path: Path, data: dict) -> None:
         if not legal:
             raise ConfigError(
                 f"{path}: counterexamples[{entry_id}] is not a list of "
-                "{file, verified, exact} records. A schema_version 2 audit reports every "
-                "artifact of an entry, so this is version 1 content with a new label. "
+                f"{{file, verified, exact}} records. A schema_version {SCHEMA_VERSION} audit "
+                "reports every artifact of an entry, so this is older content with a new label. "
                 "Regenerate it with `make lean`."
             )
 

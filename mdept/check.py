@@ -494,7 +494,8 @@ def i5_formal_pointer(ctx: Context) -> None:
     fresh = audit_mod.sources_sha256(ctx.root)
     if data.get("sources_sha256") != fresh:
         fail("I5 formal pointer", "audit/latest.json", "sources_sha256",
-             "the cached audit is stale against the Lean sources on disk; run `make lean`")
+             "the cached audit is stale against the Lean sources and version files on disk; "
+             "run `make lean`")
     allowlist = audit_mod.read_allowlist(ctx.root)
     for entry in ctx.entries:
         decl = entry.at("formal.decl")

@@ -152,8 +152,8 @@ preflight without moving anything. A release:
   as a draft no `formal.file` names, is left as written;
 - regenerates both Lean roots, using the public repo's `scripts/gen_root.py` (the one
   copy; the private repo has none), both ledger indexes and both `docs/MAP.md`;
-- re-runs the Lean audit in each repo whose Lean sources changed, so
-  `audit/latest.json` matches the sources on disk;
+- re-runs the Lean audit in each repo whose Lean sources or version files changed, so
+  `audit/latest.json` matches the sources, `lean-toolchain` and `lake-manifest.json` on disk;
 - runs both repos' checks with `MATHDEPT_REQUIRE_LEAN=1`.
 
 A released entry may link to, or name in its entry or proof text, an ID that is
