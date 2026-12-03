@@ -65,7 +65,7 @@ Budgets are written into the triage record before the stage starts, not after.
 
 | Stage | What | Budget | Lands as |
 |---|---|---|---|
-| S0 | bibliography, extracts, and Mathlib search (`lean_leansearch`, `lean_loogle`, `exact?`, `apply?`, grep `.lake/packages/mathlib`) | 15 min | `cited` |
+| S0 | bibliography, extracts, and Mathlib and Tau Ceti search (`lean_leansearch`, `lean_loogle`, `exact?`, `apply?`, grep `.lake/packages/mathlib` and `.lake/packages/TauCeti`) | 15 min | `cited` |
 | S1 | numeric and symbolic counterexample search (`mdept.symbolic`, `mdept.search`, hypothesis boundary cases) | 30 min | `refuted` |
 | S2 | finite instances in Lean (`decide`, `plausible`) | 30 min | a `special_case_of` entry, `proven-formal` |
 | S3 | informal proof of 5 to 10 lines, every hypothesis used at a named step | 60 min | `proven-informal`, after a second-session check |

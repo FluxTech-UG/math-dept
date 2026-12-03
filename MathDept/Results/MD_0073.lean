@@ -164,7 +164,7 @@ lemma adjugate_eq {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) (lam : ℂ)
       funext i
       have := congrFun (congrFun (mul_adjugate M) i) j
       rw [hdet, zero_smul] at this
-      simpa [mulVec, dotProduct, mul_apply] using this
+      simpa [mulVec, dotProduct, Matrix.mul_apply] using this
     exact eq_smul_of_simple A lam hs v hv0 hv _ ((sub_mulVec_eq_zero_iff A lam _).mp hMK)
   have hrow : ∀ i, ∃ b : ℂ, (fun j => K i j) = b • star w := by
     intro i
@@ -172,7 +172,7 @@ lemma adjugate_eq {N : ℕ} (A : Matrix (Fin N) (Fin N) ℂ) (lam : ℂ)
       funext j
       have := congrFun (congrFun (adjugate_mul M) i) j
       rw [hdet, zero_smul] at this
-      simpa [vecMul, dotProduct, mul_apply] using this
+      simpa [vecMul, dotProduct, Matrix.mul_apply] using this
     have hsT : Aᵀ.charpoly.rootMultiplicity lam = 1 := by rw [charpoly_transpose]; exact hs
     have hwT : Aᵀ *ᵥ star w = lam • star w := by rw [mulVec_transpose]; exact hw
     exact eq_smul_of_simple Aᵀ lam hsT (star w) hw0 hwT _

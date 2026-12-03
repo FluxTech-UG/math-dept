@@ -1431,7 +1431,8 @@ _A release publishes an entry and keeps its private provenance private._
 - theorem statement  ·L169
 
 ### MathDept/Smoke.lean
-- theorem MathDept.smoke  ·L11
+- theorem MathDept.smoke  ·L13
+- theorem MathDept.smoke_tauceti  ·L24
 
 ### MathDept.lean
 - _(no top-level declarations)_

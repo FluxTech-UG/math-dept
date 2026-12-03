@@ -36,7 +36,8 @@ release moves the module path and keeps the declaration name.
 ## Search before you prove
 
 - Order: `lean_leansearch` and `lean_loogle` for candidates, then `exact?` and
-  `apply?` against the live goal, then grep `.lake/packages/mathlib`.
+  `apply?` against the live goal, then grep `.lake/packages/mathlib` and
+  `.lake/packages/TauCeti`.
 - Hover every lemma name (`lean_goal`, `lean_diagnostic_messages`) before typing
   it into a proof. Invented Mathlib names are the top failure mode of this work,
   and they fail late, after a long build.

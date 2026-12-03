@@ -2,7 +2,7 @@
 
 A ledger of the mathematical statements that sit between a published result and an
 application of it, each one proven, conjectured, or refuted, with provenance. Proofs are
-Lean 4 + Mathlib. Validation and refutation are Python.
+Lean 4 + Mathlib + Tau Ceti. Validation and refutation are Python.
 
 ## The problem
 
@@ -89,7 +89,9 @@ math-dept/
 
 The repo root is a Lake package. Mathlib is pinned by release tag in `lakefile.toml`, and
 `lean-toolchain` is Mathlib's own file at that same tag, so a checkout builds against
-exactly one Mathlib revision.
+exactly one Mathlib revision. Tau Ceti (Apache 2.0, formal mathematics on top of Mathlib,
+its analysis and PDE part above all) is the second dependency, pinned at its release tag
+for the same toolchain; only the Tau Ceti modules our files import are built, from source.
 
 Each entry gets one file, `MathDept/<state>/MD_0007.lean`, with its declarations in
 `namespace MathDept.MD_0007`. Consumers cite `MathDept.MD_0007.statement`, and because
@@ -149,7 +151,7 @@ before the entry becomes `refuted`.
 ```bash
 pip install -e ".[test]"     # Python side: validator, toolkit, tests
 lake exe cache get           # Mathlib binaries for the pinned tag
-lake build                   # ~1-3 minutes with the cache
+lake build                   # minutes with the cache; imported Tau Ceti modules from source
 python -m pytest -v          # every guard; Lean tests skip loudly without lake
 make check                   # the ledger validator
 ```

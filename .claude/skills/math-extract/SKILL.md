@@ -72,10 +72,12 @@ states in passing prose. The gap between those and what an application actually
 satisfies is what a ledger entry is made of, so a dropped hypothesis erases the
 entry before it exists.
 
-**Mathlib coverage** cites full declaration names verbatim with the revision,
-checked in `.lake/packages/mathlib` or the docs (`Matrix.PosSemidef`,
+**Mathlib coverage** covers both Lean libraries, Mathlib and Tau Ceti: it cites full
+declaration names verbatim with the revision, checked in `.lake/packages/mathlib` and
+`.lake/packages/TauCeti` or their docs (`Matrix.PosSemidef`,
 `LinearMap.finrank_range_add_finrank_ker`). When nothing covers it, write "none
-found, searched YYYY-MM-DD"; a guessed declaration name is worse than none.
+found in Mathlib or Tau Ceti, searched YYYY-MM-DD"; a guessed declaration name is
+worse than none.
 
 **Hooks** names each place an application's assumptions are weaker or stronger
 than the theorem's, plus the ledger entry it seeded (`MD_0007`) or the candidate

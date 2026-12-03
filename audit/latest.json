@@ -2170,12 +2170,21 @@
       ],
       "module": "MathDept.Smoke",
       "type": "Irrational \u221a2"
+    },
+    "MathDept.smoke_tauceti": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "module": "MathDept.Smoke",
+      "type": "\u2200 {\u03b9 : Type u_1} [inst : Fintype \u03b9] {mu : MeasureTheory.Measure (EuclideanSpace \u211d \u03b9)} [inst_1 : mu.IsAddHaarMeasure]\n  {Omega : TopologicalSpace.Opens (EuclideanSpace \u211d \u03b9)} {a : EuclideanSpace \u211d \u03b9 \u2192 Matrix \u03b9 \u03b9 \u211d}\n  {b : EuclideanSpace \u211d \u03b9 \u2192 EuclideanSpace \u211d \u03b9} {c : EuclideanSpace \u211d \u03b9 \u2192 \u211d} {u : \u21a5(TauCeti.W1p mu Omega 2)},\n  TauCeti.W1p.posPart \u22ef u \u2208 TauCeti.w1p0Submodule mu Omega 2 \u2192\n    \u2200 {C : \u211d},\n      0 < C \u2192\n        (\u2200 (w : \u21a5(TauCeti.W1p0 mu Omega 2)), C * \u2016w\u2016 ^ 2 \u2264 TauCeti.PDE.energyFormH1 a b c \u2191w \u2191w) \u2192\n          (\u2200 (v : \u21a5(TauCeti.W1p0 mu Omega 2)),\n              (\u2200\u1d50 (x : EuclideanSpace \u211d \u03b9) \u2202mu.restrict \u2191Omega, 0 \u2264 \u2191\u2191(TauCeti.W1p.value \u2191v) x) \u2192\n                TauCeti.PDE.energyFormH1 a b c u \u2191v \u2264 0) \u2192\n            \u2200\u1d50 (x : EuclideanSpace \u211d \u03b9) \u2202mu.restrict \u2191Omega, \u2191\u2191(TauCeti.W1p.value u) x \u2264 0"
     }
   },
-  "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "ok": true,
   "schema_version": 2,
   "sorry_violations": [],
-  "sources_sha256": "9e8b6e255c328370a165793926ff5c7323aecc2cd9541f6cef6d9e10850c1bc9"
+  "sources_sha256": "aa7adfbb09efea6be686fde527be7ae5b11db925eb4fb657179aded9c77671c1"
 }

@@ -5,8 +5,8 @@ and an application of it. Applying a theorem quietly stipulates a few statements
 between: a hypothesis the application only nearly satisfies, a discrete version of a
 continuous claim, an ordering nobody proved. Each such stipulation becomes one entry
 here, and each entry is proven, conjectured, or refuted, with provenance. Proofs are
-Lean 4 + Mathlib; validation and refutation are Python (the `mdept` package). The repo
-is consumed by reading and citation. It imports nothing: no consumer code, no
+Lean 4 + Mathlib + Tau Ceti; validation and refutation are Python (the `mdept`
+package). The repo is consumed by reading and citation. It imports nothing: no consumer code, no
 simulation, no application internals.
 
 These house rules are self-contained and this file `@import`s nothing. The repo is
@@ -101,6 +101,18 @@ Three signals mean the formalization is probably wrong, not the mathematics: the
 statement is **false**, the statement is **suspiciously easy**, or the statement **does
 not imply the downstream use**. On any of them, re-examine the statement before touching
 the proof.
+
+## Lean dependencies: Mathlib and Tau Ceti
+
+Tau Ceti (Apache 2.0, formal mathematics on top of Mathlib, strong in analysis and PDE:
+the Dirichlet problem, the weak Laplacian, Green functions, the Poisson integral, maximum
+principles, Harnack) is a dependency beside Mathlib, pinned in `lakefile.toml` at its
+release tag matching the toolchain. Search Tau Ceti and Mathlib for a statement before
+proving it. A Tau Ceti definition used in a Statement is read in the fidelity check like
+our own: its unfolded meaning is what the round trip compares. Tau Ceti has no binary
+cache here, so only the modules our files import are built, from source. A version step
+moves Mathlib, Tau Ceti and `lean-toolchain` together, to the release tags of one
+toolchain.
 
 ## `sorry` lives only under `MathDept/Conjectures/`
 

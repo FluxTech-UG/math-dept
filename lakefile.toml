@@ -10,7 +10,16 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
-rev = "v4.33.1"
+rev = "v4.36.0"
+
+# Tau Ceti (Apache 2.0): formal mathematics downstream of Mathlib, its analysis and PDE part
+# above all. Pinned to its release tag for the same toolchain, whose Mathlib pin is the
+# commit of Mathlib's tag above; the mathlib require comes first, so it decides Mathlib.
+# A Tau Ceti definition used in a Statement is read in the fidelity check like our own.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "MathDept"

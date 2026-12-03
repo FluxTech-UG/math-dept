@@ -62,7 +62,7 @@ def write_audit(root: Path, declarations: dict, sources_sha: str) -> None:
         "ok": True,
         "sorry_violations": [],
         "sources_sha256": sources_sha,
-        "lean_toolchain": "leanprover/lean4:v4.33.1",
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
         "mathlib_rev": "fixture",
         "declarations": declarations,
         "counterexamples": {},
