@@ -24,14 +24,10 @@ def stage(tmp_path: Path) -> Path:
 
 
 def test_tauceti_rev_is_read_from_the_manifest(tmp_path):
-    root = stage(tmp_path)
-    path = root / "lake-manifest.json"
-    manifest = json.loads(path.read_text(encoding="utf-8"))
-    for package in manifest["packages"]:
-        if package["name"] == "TauCeti":
-            package["rev"] = "abc123"
-    path.write_text(json.dumps(manifest), encoding="utf-8")
-    assert audit.package_rev(root, audit.TAUCETI_PACKAGE) == "abc123"
+    manifest = {"packages": [{"name": "mathlib", "rev": "def456"},
+                             {"name": "TauCeti", "rev": "abc123"}]}
+    (tmp_path / "lake-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    assert audit.package_rev(tmp_path, "TauCeti") == "abc123"
 
 
 @pytest.mark.parametrize("name, text", [
