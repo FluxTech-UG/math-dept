@@ -163,68 +163,7 @@ now, and dated attempts live in the private `triage/` record.
 
 ## Commands
 
-| Command | Runs | Use it |
-|---|---|---|
-| `make check` | `python -m mdept.check`, `python -m mdept.index --check`, `python -m mdept.bench --check`, `python -m mdept.site --repo . --check`, `python -m mdept.audit sorry`, `python scripts/gen_root.py --check`, `repo-outline --check` | before every commit |
-| `make regen` | `python scripts/gen_root.py --write`, `python -m mdept.index`, `repo-outline --write` | after adding or moving an entry, a Lean file, or a symbol |
-| `make lean` | `python -m mdept.audit all --json --write audit/latest.json` | after any Lean change or version step, to refresh what `--lean` reads |
-| `make counterexamples` | `python -m mdept.refute --all` | to re-verify every witness |
-| `make test` | `python -m pytest -v` | before a milestone commit |
-| `make site` | `python -m mdept.site --repo . --out build/site` | to read the site locally; `build/site/` is gitignored and the `site` workflow publishes it to GitHub Pages on every push to `main` |
-| `make site-check` | `python -m mdept.site --repo . --check` | after editing an entry body or `mdept/site.py`, the site's part of `make check` alone |
-| `make figures` | `python -m mdept.figures --repo .` | after adding or changing a counterexample script that carries `--svg`; commit the redrawn `figures/` |
-| `python -m mdept.query "<question>"` | both ledgers ranked by words, the hits above the score floor as cards; `-k N` hits, `--exact` (substrings as typed), `--topic`, `--status`, `--consumer`, `--resolve MDR:...`, `--json`; one `MD_####` prints that entry's card | step 0 of the protocol, from any repo in the family |
-| `python -m mdept.bench` | the search benchmark over `bench/queries.yaml`: recall@1, recall@5, mean reciprocal rank, no-answer rows; `--check` fails when the mined split's recall@5 falls below its floor or a held-out split misses its target, `--misses` lists every missed row, `--file`, `--json` | after a change to the ranker, the synonyms, or an entry's `aka` or `phrasings` |
-| `python -m mdept.view --consumer NAME --write` | the consumer's own `docs/MATH.md`; `--check` fails on drift, `--out` previews elsewhere | after any status change that reaches a consumer |
-
-`python -m mdept.check` also takes `--run-counterexamples`, `--lean` and `--family`. A
-repo listed in `repos.yaml` by path that is absent fails the family check; it never skips.
-`--entry MD_0007` (repeatable) is the scoped run, one entry's gate while other sessions
-share the checkout: every invariant over the named entries and the files that belong to
-them, other entries' files ignored, a file that belongs to no entry still reported, I16
-and I23 left to the full run; it excludes `--family` and `--lean`.
-
-`python -m mdept.inbox_status`, run in the private repo, prints an inbox run's measure on
-one line, `new=<n> closable_open=<n> entries_without_current_fidelity=<n> check_fails=<n>
-later_day_owed=<n> unsettled=<n> parked=<n>`, then the names behind each nonzero count;
-its module docstring defines each count, `check_fails` is the family check run
-in-process, baseline hits not counted, `later_day_owed` lists each conjectured entry with
-a proof whose last change has no later-day check after it, with the first day the check
-may run and the settle date, and the last two lines, `unsettled` and `parked`, split the
-open and conjectured entries that are not proof-owed by their attempt days (the parking
-rule, as the docstring defines it), each with its last attempt and the minutes and tokens
-its rows record.
-
-`repos.yaml` lists each consumer as a bare path, as `{path, ignore, view}`, or as
-`{archived: <where>}` for a repo whose files are kept off-line. A mapping may add
-`retired: true` for a repo on disk that is read-only for good: every invariant reads it
-as before, and only I15's missing status word there turns into a notice. The mapping's `path` may
-be a list of candidate paths, each expanded (`~`) and resolved against the `repos.yaml`
-directory when relative: the first that is a directory on disk is the consumer's path,
-and when none is, the first fails the family check with every candidate named, so one
-`repos.yaml` serves checkouts laid out differently. An archived consumer
-takes no other key. Its name still resolves, so the entries and requests it raised keep
-their provenance as written: I7 checks the `repo` key and leaves `doc` and `anchor`
-unresolved, I21 skips the repo, I15 fails on a `cited_by` that names it (a citation
-lives in a file the check can read), and `mdept.view` refuses it. `ignore`
-is a list of globs matched against the repo-relative path with `*` crossing directory
-separators (`outputs/*` skips that whole tree), naming what is not a citation surface;
-`view` is where `mdept.view` writes, `docs/MATH.md` by default. Three things are always
-skipped without being listed: tool and build directories, a nested checkout (any
-subdirectory with its own `.git`, which is what a git worktree is, so a family check
-does not pass or fail by whether someone is working in one), and a file that declares
-itself generated in its first eight lines.
-
-`repos.yaml` may also carry a `baseline`: a short dated list of failures a consumer owns
-and fixes in its own repo. Each item has every one of `invariant` (I7, I15 or I21, the
-invariants that read a consumer), `file` and `text` (literal substrings that pin the
-failure line without its line number), `reason` (one sentence) and `since` (an ISO
-date). With `--family`, a failure line that starts with the item's invariant and holds
-both substrings prints as a `baseline:` notice carrying the date and reason, and does not
-fail; every other failure fails as before; and an item that matches no failure fails as
-`baseline stale`, so the list is pruned the run its failure is fixed. `apply_baseline`
-in `mdept/check.py` holds the rule. I7, I15 and I21 report every violation, so a
-baselined line hides none behind it.
+Every command, its flags and the `repos.yaml` keys the family check reads: `docs/commands.md`.
 
 ## Which invariant enforces which rule
 
