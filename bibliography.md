@@ -38,7 +38,11 @@ another.
 | Unbounded self-adjoint operators and closed forms | The self-adjoint operator of a closed semibounded form, the orthonormal eigenbasis of an operator with compact resolvent, min-max and the eigenvalue shift under a bounded perturbation, relatively bounded perturbation, analytic continuation of a simple eigenvalue, tensor-product bases | Lax-Milgram, Rayleigh quotients, Sobolev spaces | `Kato1976`, `ReedSimon1980`, `ReedSimon1978` |
 | Stieltjes representations and bounds for two-component media | The effective coefficient of a two-component random medium as a Stieltjes transform of a positive measure on [0, 1]; its range of values over measures with prescribed moments, bounded by circular arcs; Padé approximants to Stieltjes series | moment problems, Chebyshev systems, Herglotz functions, rational approximation of Stieltjes functions | `GoldenPapanicolaou1983`, `Milton1981`, `BakerGravesMorris1996` |
 | Regular Sturm-Liouville problems | Separated boundary conditions on a compact interval; simple eigenvalues accumulating only at infinity with an orthonormal eigenbasis; ordering, lowest eigenvalue and zero count by Prüfer angles | compact symmetric operators, Green functions, Rayleigh quotients | `Teschl2012` |
-| Classical maximum principles and potential theory | The Hopf boundary point lemma and the strong maximum principle for non-divergence elliptic operators with first-order terms; the mean value property and its converse for continuous functions; C^2 regularity of the Newtonian potential of a bounded Hölder density | harmonic functions, Poisson integral, fundamental solution of the Laplacian | `GuerraOrriols2026`, `Viaclovsky2004` |
+| Classical maximum principles and potential theory | The Hopf boundary point lemma and the strong maximum principle for non-divergence elliptic operators with first-order terms; the mean value property and its converse for continuous functions; C^2 regularity of the Newtonian potential of a bounded Hölder density | harmonic functions, Poisson integral, fundamental solution of the Laplacian | `GuerraOrriols2026`, `Viaclovsky2004`, `Gantumur2018` |
+| Sobolev calculus and weak solutions | Truncation, chain rule, zero boundary values, Poincaré inequality, absolute continuity on lines, Lipschitz functions; existence and continuity up to the boundary for divergence-form equations with measurable coefficients | Lax-Milgram, maximum principles, Rademacher's theorem | `Kinnunen2026`, `ArendtTerElst2019` |
+| Heat equation maximum principles | The weak maximum principle on a bounded cylinder and on the whole space under a growth bound | heat kernel, comparison principles | `Yu2011` |
+| Special-function identities and Fourier convergence | Jacobi's triple product, the theta transformation, infinite products, pointwise convergence of Fourier series | theta functions, Poisson summation | `DLMF` |
+| Crossing of plane paths | Two paths joining opposite sides of a rectangle meet | Jordan curve theorem, Brouwer fixed point theorem | `Maehara1984` |
 | Stokes operator and Helmholtz projection | The Helmholtz decomposition of Bessel potential spaces on bounded Lipschitz domains, the divergence-free Stokes scale, domains of fractional powers of the Stokes operator with equivalent norms; the L^2 commutator estimate of the Laplacian and the Helmholtz projection for no-slip fields on smooth bounded domains, its sharp half-space constant, and the Stokes pressure as a harmonic Neumann solution | Lipschitz domains, complex interpolation, analytic semigroups, divergence equation | `MitreaMonniaux2008`, `LiuLiuPego2007` |
 | Extended (Aharonov-Bohm) electrodynamics | Field equations with the scalar S sourced by the extra current I = d_t rho + div j; the energy-momentum tensor, energy and momentum balances and force density with the I A term; gauge waves and media with non-conserved currents | Maxwell equations, wave equation, retarded potentials, conservation laws | `MinottiModanese2023`, `MinottiModanese2021` |
 | Fluctuation-induced forces out of thermal equilibrium | Scattering and integral-equation trace formulas for the Casimir force and heat transfer on bodies at different temperatures in an environment; the net force on an isolated body at a temperature other than its environment; numerical values for self-propulsion and self-rotation | fluctuation-dissipation theorem, dyadic Green functions, T-operators, Maxwell stress tensor | `KrugerEmigKardar2011`, `MullerKruger2016`, `Reid2017` |
@@ -360,6 +364,54 @@ Entry format. Copy this shape, uncommented, under a topic heading:
 - **Kind:** notes
 - **Used for:** C^2 regularity of the Newtonian potential of a bounded locally Hölder density, and harmonicity of a continuous function with the mean value property
 - **Mathlib:** `InnerProductSpace.HarmonicOnNhd.circleAverage_eq` (rev 0df444a3, forward direction only); converse mean value property, Newtonian potential: none found, searched 2026-11-13
+- **Ledger:** none yet
+
+### [Gantumur2018] Perron's method
+- **Authors:** Gantumur, T.
+- **Source:** McGill University lecture notes, dated September 27, 2018. (18)-(23) pp. 6-7; Thm 8 p. 7; Def 9, Thm 12, Thm 13 p. 8. Copy read: https://www.math.mcgill.ca/gantumur/math580f18/perronnotes.pdf, 2026-12-22 (pp. 1-8)
+- **Kind:** notes
+- **Used for:** the Perron solution of the Dirichlet problem for bounded boundary data, with its boundary values at regular points of continuity
+- **Mathlib:** not searched
+- **Ledger:** none yet
+
+### [Kinnunen2026] Sobolev Spaces
+- **Authors:** Kinnunen, J.
+- **Source:** Aalto University lecture notes (2026). Lemma 1.18 p. 14; Thm 1.19 p. 17; Thm 1.21 p. 19; Rem 1.24, Thm 1.25 p. 22; Lemma 1.27 p. 23; Lemma 2.1 p. 26; Thm 2.3 p. 29; Rem 2.7 pp. 35-36; Thm 2.34, Thm 2.36 p. 55; Cor 3.7 p. 67; Thm 3.10 p. 68; Thm 3.31 p. 79; Cor 3.32 p. 81. Copy read: https://math.aalto.fi/~jkkinnun/files/sobolev_spaces.pdf, 2026-12-22
+- **Kind:** notes
+- **Used for:** truncation, chain rule, compact support and the Poincaré inequality in first-order Sobolev spaces with zero boundary values
+- **Mathlib:** `LipschitzWith.ae_differentiableAt`, `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub` (rev fc4f59e5)
+- **Ledger:** none yet
+
+### [ArendtTerElst2019] The Dirichlet problem without the maximum principle
+- **Authors:** Arendt, W.; ter Elst, A. F. M.
+- **Source:** Ann. Inst. Fourier 69(2), 763-782 (2019). DOI 10.5802/aif.3257. arXiv numbering: Thm 1.1 p. 3; Lemma 2.1 p. 4; Prop 2.9 p. 9; Thm 2.13 p. 11. Copy read: arXiv:1803.07357v1, 2026-12-22 (pp. 1-7, 9-12); journal numbering not compared
+- **Kind:** paper
+- **Used for:** existence, uniqueness and continuity up to the boundary of the weak solution of a divergence-form Dirichlet problem with bounded measurable coefficients
+- **Mathlib:** `IsCoercive.continuousLinearEquivOfBilin` (rev fc4f59e5, Lax-Milgram only)
+- **Ledger:** none yet
+
+### [Yu2011] Heat Equation: Maximum Principles
+- **Authors:** Yu, X. (name from the host path; the PDF has no author line)
+- **Source:** University of Alberta, MATH 527 lecture notes, November 9, 2011. Thm 3 p. 1; Thm 5 p. 2. Copy read: https://www.math.ualberta.ca/~xinweiyu/527.1.11f/lec16.pdf, 2026-12-22 (pp. 1-3)
+- **Kind:** notes
+- **Used for:** the weak maximum principle for the heat equation on a bounded cylinder
+- **Mathlib:** none found, searched 2026-12-22
+- **Ledger:** none yet
+
+### [DLMF] NIST Digital Library of Mathematical Functions
+- **Authors:** National Institute of Standards and Technology
+- **Source:** https://dlmf.nist.gov/. (1.8.1), (1.8.2), (1.8.11), (1.8.16); (4.36.2); §20.1; (20.2.3); (20.5.3), (20.5.9); (20.13.4). Read 2026-12-22 through a transcribing web fetch
+- **Kind:** book
+- **Used for:** Jacobi's triple product, the theta transformation, the infinite product for cosh, and pointwise convergence of Fourier series
+- **Mathlib:** `jacobiTheta₂_functional_equation` (rev fc4f59e5); triple product: none found, searched 2026-12-22
+- **Ledger:** none yet
+
+### [Maehara1984] The Jordan curve theorem via the Brouwer fixed point theorem
+- **Authors:** Maehara, R.
+- **Source:** Amer. Math. Monthly 91(10), 641-643 (1984). Lemma 2 p. 642. Copy read: https://webhomes.maths.ed.ac.uk/~v1ranick/jordan/maehara.pdf, 2026-12-22
+- **Kind:** paper
+- **Used for:** two continuous paths joining opposite sides of a rectangle meet
+- **Mathlib:** not searched
 - **Ledger:** none yet
 
 ### [MitreaMonniaux2008] The regularity of the Stokes operator and the Fujita-Kato approach to the Navier-Stokes initial value problem in Lipschitz domains
