@@ -14,7 +14,6 @@
         "special_case_of": []
       },
       "cited_by": [
-        "1DSim3:docs/design/21-real-fluid-gain.md \u00a721.3",
         "1DSim4:twe4/sources/regenerator/two_parameter.py",
         "1DSim4:docs/design/21-bed-one-pore.md"
       ],
@@ -86,9 +85,7 @@
         "generalizes": [],
         "special_case_of": []
       },
-      "cited_by": [
-        "1DSim3:docs/design/21-real-fluid-gain.md \u00a721.3"
-      ],
+      "cited_by": [],
       "evidence": [
         {
           "kind": "counterexample",
@@ -162,10 +159,7 @@
         "generalizes": [],
         "special_case_of": []
       },
-      "cited_by": [
-        "1DSim3:docs/design/21-real-fluid-gain.md \u00a721.3",
-        "1DSim3:twe/sources/cross_gain.py"
-      ],
+      "cited_by": [],
       "evidence": [
         {
           "kind": "proof",
@@ -243,9 +237,7 @@
         "generalizes": [],
         "special_case_of": []
       },
-      "cited_by": [
-        "1DSim3:docs/design/21-real-fluid-gain.md \u00a721.3"
-      ],
+      "cited_by": [],
       "evidence": [
         {
           "kind": "proof",
@@ -316,9 +308,6 @@
         "special_case_of": []
       },
       "cited_by": [
-        "1DSim3:docs/design/21-real-fluid-gain.md \u00a721.3",
-        "1DSim3:twe/sources/cross_gain.py",
-        "1DSim3:twe/sources/pore_cell.py",
         "1DSim4:twe4/config/blocks/__init__.py",
         "1DSim4:docs/design/21-bed-one-pore.md",
         "1DSim4:twe4/sources/regenerator/pore.py",
@@ -3015,7 +3004,7 @@
       ]
     }
   ],
-  "generated_from": "9ec27fb22cc1f421205c6848697470f376785034b4bc3f8b175912455472ce62",
+  "generated_from": "257537e2c6a2d4deb0b46063d7c62033444a1393a350254fa28546d9b22f319e",
   "requests": [],
   "schema_version": 1,
   "unreleased": [

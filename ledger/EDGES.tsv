@@ -1,16 +1,8 @@
 source	kind	target
-MD_0011	cited_by	1DSim3:docs/design/21-real-fluid-gain.md §21.3
 MD_0011	cited_by	1DSim4:docs/design/21-bed-one-pore.md
 MD_0011	cited_by	1DSim4:twe4/sources/regenerator/two_parameter.py
-MD_0012	cited_by	1DSim3:docs/design/21-real-fluid-gain.md §21.3
-MD_0015	cited_by	1DSim3:docs/design/21-real-fluid-gain.md §21.3
-MD_0015	cited_by	1DSim3:twe/sources/cross_gain.py
 MD_0016	revises	MD_0012
-MD_0016	cited_by	1DSim3:docs/design/21-real-fluid-gain.md §21.3
 MD_0017	revises	MD_0014
-MD_0017	cited_by	1DSim3:docs/design/21-real-fluid-gain.md §21.3
-MD_0017	cited_by	1DSim3:twe/sources/cross_gain.py
-MD_0017	cited_by	1DSim3:twe/sources/pore_cell.py
 MD_0017	cited_by	1DSim4:configs/tables/disc_from_onepore.json
 MD_0017	cited_by	1DSim4:docs/design/21-bed-one-pore.md
 MD_0017	cited_by	1DSim4:scripts/make_disc_table.py
